@@ -97,7 +97,7 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 - 在支持的硬件上使用对应加速框架进行加速，如MindIE、vllm-ascend等。
 
 ### 3. 模型量化
-- 使用[msModelSlim](https://gitcode.com/Ascend/msit/tree/master/msmodelslim) 昇腾模型压缩工具对模型进行W8A8等量化减少内存占用，在保证精度的前提下提升推理速度。
+- 使用[msModelSlim](https://gitcode.com/Ascend/msmodelslim) 昇腾模型压缩工具对模型进行W8A8等量化减少内存占用，在保证精度的前提下提升推理速度。
 
 ## 常见问题
 
