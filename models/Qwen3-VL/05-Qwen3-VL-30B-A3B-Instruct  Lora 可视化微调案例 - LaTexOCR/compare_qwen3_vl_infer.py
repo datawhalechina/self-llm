@@ -134,6 +134,10 @@ def generate_answer(model, tokenizer, processor, image, max_new_tokens: int = 51
         gen_kwargs["attention_mask"] = attention_mask
     if image_grid_thw is not None:
         gen_kwargs["image_grid_thw"] = image_grid_thw
+    if "mm_token_type_ids" in inputs:
+        gen_kwargs["mm_token_type_ids"] = torch.as_tensor(
+            inputs["mm_token_type_ids"], device=DEVICE
+        ).reshape_as(input_ids)
 
     outputs = model.generate(**gen_kwargs)
     gen_seq = outputs[0].tolist()

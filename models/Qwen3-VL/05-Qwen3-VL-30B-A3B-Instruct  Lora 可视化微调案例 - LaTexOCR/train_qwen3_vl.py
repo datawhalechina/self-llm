@@ -66,13 +66,20 @@ class Qwen3VLDataCollator:
             [torch.as_tensor(sample["image_grid_thw"], dtype=torch.long).view(-1) for sample in features], dim=0
         )
 
-        return {
+        batch = {
             "input_ids": input_ids,
             "attention_mask": attention_mask,
             "labels": labels,
             "pixel_values": pixel_values,
             "image_grid_thw": image_grid_thw,
         }
+        if "mm_token_type_ids" in features[0]:
+            batch["mm_token_type_ids"] = torch.nn.utils.rnn.pad_sequence(
+                [torch.as_tensor(sample["mm_token_type_ids"], dtype=torch.long) for sample in features],
+                batch_first=True,
+                padding_value=0,
+            )
+        return batch
 
 
 PROMPT_TEXT = "Transcribe the LaTeX of this image."
@@ -141,13 +148,18 @@ def process_func(example, tokenizer, processor):
         attention_mask = attention_mask[:MAX_LENGTH]
         labels = labels[:MAX_LENGTH]
 
-    return {
+    feature = {
         "input_ids": input_ids,
         "attention_mask": attention_mask,
         "labels": labels,
         "pixel_values": instruction_pixel_values,
         "image_grid_thw": instruction_image_grid_thw,
     }
+    if "mm_token_type_ids" in inputs:
+        prompt_token_types = inputs["mm_token_type_ids"][0]
+        # 回答由文本 token 组成，对应类型 0。
+        feature["mm_token_type_ids"] = (prompt_token_types + [0] * len(response_input_ids))[:MAX_LENGTH]
+    return feature
 
 
 def main():
