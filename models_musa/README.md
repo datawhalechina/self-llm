@@ -152,7 +152,7 @@ MUSA 是全自研的 GPU 软件栈，但 PyTorch 侧的 API 与 CUDA **一一对
 models_musa/
 ├── README.md
 └── qwen3/
-    ├── 01-Qwen3-4B-transformers推理教程.md
+    ├── Qwen3-4B-transformers推理教程.md
     └── qwen3_transformers.py             # 最小推理示例（含思考模式与流式输出）
 ```
 
@@ -160,7 +160,7 @@ models_musa/
 
 | 编号 | 文档 | 内容 | 底层框架 |
 | --- | --- | --- | --- |
-| 01 | [Qwen3-4B transformers 推理教程](./qwen3/01-Qwen3-4B-transformers推理教程.md) | transformers 原生推理、思考模式、流式输出 | transformers 4.57.0 |
+| 01 | [Qwen3-4B transformers 推理教程](./qwen3/Qwen3-4B-transformers推理教程.md) | transformers 原生推理、思考模式、流式输出 | transformers 4.57.0 |
 
 ## 参考
 
