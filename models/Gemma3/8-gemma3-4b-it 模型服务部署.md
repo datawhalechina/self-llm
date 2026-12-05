@@ -151,7 +151,7 @@ messages = [
 # This is the API call that sends the `messages` history to
 # the server's specific LLM `model`
 # It returns a `completion`, which is OpenAI's way of referring
-# to the LLM's reponse to the messages
+# to the LLM's response to the messages
 completion = client.chat.completions.create(
     model="Gemma-3-4b-it-GGUF",
     messages=messages,
