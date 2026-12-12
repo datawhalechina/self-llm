@@ -57,10 +57,12 @@ class Model_center():
         # 构造函数，加载检索问答链
         self.chain = load_chain()
 
-    def qa_chain_self_answer(self, question: str, chat_history: list = []):
+    def qa_chain_self_answer(self, question: str, chat_history: list = None):
         """
         调用问答链进行回答
         """
+        if chat_history is None:
+            chat_history = []
         if question == None or len(question) < 1:
             return "", chat_history
         try:

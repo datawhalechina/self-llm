@@ -430,10 +430,12 @@ class Model_center():
     def __init__(self):
         self.chain = load_chain()
 
-    def qa_chain_self_answer(self, question: str, chat_history: list = []):
+    def qa_chain_self_answer(self, question: str, chat_history: list = None):
         """
         调用不带历史记录的问答链进行回答
         """
+        if chat_history is None:
+            chat_history = []
         if question == None or len(question) < 1:
             return "", chat_history
         try:
