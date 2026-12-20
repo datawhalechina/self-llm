@@ -79,9 +79,9 @@ def process_func(example):
     input_ids, attention_mask, labels = [], [], []
     instruction = tokenizer(f"<|im_start|>system\n现在你要扮演皇帝身边的女人--甄嬛<|im_end|>\n<|im_start|>user\n{example['instruction'] + example['input']}<|im_end|>\n<|im_start|>assistant\n", add_special_tokens=False)  # add_special_tokens 不在开头加 special_tokens
     response = tokenizer(f"{example['output']}", add_special_tokens=False)
-    input_ids = instruction["input_ids"] + response["input_ids"] + [tokenizer.pad_token_id]
+    input_ids = instruction["input_ids"] + response["input_ids"] + [tokenizer.eos_token_id]
     attention_mask = instruction["attention_mask"] + response["attention_mask"] + [1]  # 因为eos token咱们也是要关注的所以 补充为1
-    labels = [-100] * len(instruction["input_ids"]) + response["input_ids"] + [tokenizer.pad_token_id]
+    labels = [-100] * len(instruction["input_ids"]) + response["input_ids"] + [tokenizer.eos_token_id]
     if len(input_ids) > MAX_LENGTH:  # 做一个截断
         input_ids = input_ids[:MAX_LENGTH]
         attention_mask = attention_mask[:MAX_LENGTH]
@@ -103,6 +103,8 @@ You are a helpful assistant.<|im_end|>
 <|im_start|>assistant
 我是一个有用的助手。<|im_end|>
 ```
+
+在 Qwen2.5-7B-Instruct 中，`tokenizer.eos_token_id` 对应模板里的 `<|im_end|>`，因此回答末尾的 `input_ids` 和 `labels` 都要包含它。`tokenizer.pad_token_id` 对应 `<|endoftext|>`，用于批内补齐，不作为回答结束的训练目标。
 
 ## 加载 tokenizer 和半精度模型
 
