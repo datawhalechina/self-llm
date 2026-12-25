@@ -961,13 +961,21 @@ modelscope download --model BAAI/bge-m3  --local_dir ./bge-m3
 
 ![箭头指向的两个文件](images/01-8.png)
 
-下载完成之后确保你的文件名和我的示例目录下的文件名相同，如果不一样，请你修改成一样的名字，其中的sanitized-mbpp.json是我们本次使用到的数据集。
+请把下载的 `mbpp.jsonl` 和 `mbpp_sanitized.jsonl` 放在 `01-train_embedding_with_validation.ipynb` 所在目录。前者是 974 条原始样本，后者是 [MBPP 作者人工核验的子集](https://github.com/google-research/google-research/tree/master/mbpp)，共 427 条。本次实验使用这个子集，无需自行清洗原始数据。
 
-因为他是已经清洗过的文件，mbpp.jsonl是没有清洗的数据文件，数据量会大一些，大概是800多条，清洗后sanitized-mbpp.json文件大概是接近500条数据。
+Notebook 用 `json.load` 读取 `sanitized-mbpp.json`，需要一个 JSON 数组。ModelScope 上的 `mbpp_sanitized.jsonl` 每行是一个独立的 JSON 对象，直接改名会导致读取失败。请在同一目录下运行以下代码，将这些对象合并为数组。如果已下载 [MBPP 官方的 sanitized-mbpp.json](https://github.com/google-research/google-research/blob/master/mbpp/sanitized-mbpp.json)，可以跳过转换。
 
-mbpp_val.jsonl和mbpp_train.jsonl都是从sanitized-mbpp.json分出来的，比例是8:2，一个用来训练，一个用来测试。
+```python
+import json
 
-这两个文件是由代码生成的，不需要下载，而是运行代码之后生成，所以刚开始看见的时候没有这两个文件不要感到奇怪。
+with open("mbpp_sanitized.jsonl", encoding="utf-8") as src:
+    samples = [json.loads(line) for line in src if line.strip()]
+
+with open("sanitized-mbpp.json", "w", encoding="utf-8") as dst:
+    json.dump(samples, dst, ensure_ascii=False)
+```
+
+运行 Notebook 的数据加载单元，确认输出中有 `已加载 sanitized-mbpp.json，样本数=427`。接下来的划分单元会按 8:2 生成训练集 `mbpp_train.jsonl`（341 条）和验证集 `mbpp_val.jsonl`（86 条）。如果缺少清洗后的文件或读取失败，划分单元会回退到 `mbpp.jsonl`，此时样本数会与教程不同。
 
 #### 运行代码
 
