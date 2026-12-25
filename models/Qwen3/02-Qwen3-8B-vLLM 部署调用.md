@@ -130,7 +130,7 @@ Response: '<think>\n好的，用户让我给他一个关于大模型的简短介
 
 模型的 response 由两部分组成，一部分是思考过程，用\<think>和\</think>包裹住，另一部分是最终答案，在\</think>标识符之后。
 
-如果不需要开启思考模式，只需要将参数 ensure_thinking 设置为 False。例如：
+如果不需要开启思考模式，只需要将参数 `enable_thinking` 设置为 `False`。例如：
 
 ```python
 from vllm import LLM, SamplingParams
@@ -198,13 +198,12 @@ Response: '我是通义千问，由通义实验室研发的超大规模语言模
 - `--chat-template` 参数指定聊天模板。
 - `--served-model-name` 指定服务模型的名称。
 - `--max-model-len` 指定模型的最大长度。
-- `--enable-reasoning` 开启思考模式
-- `--reasoning-parser` 指定如何解析模型生成的推理内容。设置 --enable-reasoning 参数时，--reasoning-parser 是必需的。推理模型会在输出中包含一个额外的 reasoning_content 字段，该字段包含导致最终结论的推理步骤。通过指定合适的解析器，可以正确提取和格式化这些推理内容。例如 deepseek_r1 解析器适用于 DeepSeek R1 系列模型，能够解析 <think> ... </think> 格式的内容
+- `--reasoning-parser qwen3` 将 Qwen3 生成的思考过程与最终回答分开。模型是否生成思考过程由聊天模板的 `enable_thinking` 参数控制。
 
-我们复制以下命令到终端上，就可以成功启动 Qwen3-8 B 模型的 API 接口
+按照 [Qwen 官方部署指南](https://qwen.readthedocs.io/en/latest/deployment/vllm.html#parsing-thinking-content)，vLLM 从 0.9.0 起支持 `qwen3` 解析器。如果旧命令报 `unrecognized arguments: --enable-reasoning`，请使用下面的命令启动 Qwen3-8B 服务。
 
 ```bash
-VLLM_USE_MODELSCOPE=true vllm serve /root/autodl-tmp/Qwen/Qwen3-8B --served-model-name Qwen3-8B --max_model_len 8192 --enable-reasoning --reasoning-parser deepseek_r1
+VLLM_USE_MODELSCOPE=true vllm serve /root/autodl-tmp/Qwen/Qwen3-8B --served-model-name Qwen3-8B --max-model-len 8192 --reasoning-parser qwen3
 ```
 
 加载完毕后出现如下信息说明服务成功启动
