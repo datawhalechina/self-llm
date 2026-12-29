@@ -66,7 +66,6 @@ model_dir = snapshot_download('qwen/Qwen1.5-7B-Chat', cache_dir='/root/autodl-tm
 from fastapi import FastAPI, Request
 from transformers import AutoTokenizer, AutoModelForCausalLM, GenerationConfig
 import uvicorn
-import json
 import datetime
 import torch
 
@@ -89,10 +88,8 @@ app = FastAPI()
 @app.post("/")
 async def create_item(request: Request):
     global model, tokenizer  # 声明全局变量以便在函数内部使用模型和分词器
-    json_post_raw = await request.json()  # 获取POST请求的JSON数据
-    json_post = json.dumps(json_post_raw)  # 将JSON数据转换为字符串
-    json_post_list = json.loads(json_post)  # 将字符串转换为Python对象
-    prompt = json_post_list.get('prompt')  # 获取请求中的提示
+    data = await request.json()  # 将请求中的 JSON 对象解析为 Python 字典
+    prompt = data.get('prompt')  # 获取请求中的提示
 
     messages = [
             {"role": "system", "content": "You are a helpful assistant."},
